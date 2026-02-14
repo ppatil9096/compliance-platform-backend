@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/h2/compliance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+app:
+  storage:
+    local-root: ./data/docs
+  security:
+    jwt:
+      issuer: compliance-platform
+      # 256-bit+ shared secret for HMAC (demo purpose). Replace in production.
+      secret: "change-this-demo-secret-to-a-long-random-string-change-this-demo-secret"
+      access-token-minutes: 60
+
+logging:
+  level:
+    org.springframework.security: INFO
+
+
